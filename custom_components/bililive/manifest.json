@@ -8,5 +8,5 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/bsdayo/ha-bililive/issues",
   "requirements": ["Brotli==1.2.1"],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

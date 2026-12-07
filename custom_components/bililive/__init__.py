@@ -7,10 +7,11 @@ from aiohttp import ClientError, CookieJar
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
 from .client import AuthenticationError, BiliLiveClient, BiliLiveError
-from .const import CONF_ROOM_ID, CONF_SESSDATA, EVENT_DANMAKU
+from .const import CONF_ROOM_ID, CONF_SESSDATA, DOMAIN, EVENT_DANMAKU
 
 type BiliLiveConfigEntry = ConfigEntry[asyncio.Task[None]]
 
@@ -28,10 +29,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: BiliLiveConfigEntry) -> 
     except (BiliLiveError, ClientError, TimeoutError) as err:
         raise ConfigEntryNotReady(str(err)) from err
 
+    device = dr.async_get(hass).async_get_or_create(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, str(client.room_id))},
+        name=f"Bilibili {client.room_id}",
+        manufacturer="Bilibili",
+        model="Live room",
+        entry_type=dr.DeviceEntryType.SERVICE,
+        configuration_url=f"https://live.bilibili.com/{client.room_id}",
+    )
+
     async def receive() -> None:
         try:
             await client.async_run(
-                lambda message: hass.bus.async_fire(EVENT_DANMAKU, message)
+                lambda message: hass.bus.async_fire(
+                    EVENT_DANMAKU, {**message, "device_id": device.id}
+                )
             )
         except AuthenticationError:
             entry.async_start_reauth(hass)
