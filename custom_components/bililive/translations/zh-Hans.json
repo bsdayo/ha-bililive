@@ -45,5 +45,19 @@
       "reauth_successful": "登录凭据已更新，将重新开始接收。",
       "reconfigure_successful": "凭据已更新，将重新开始接收。"
     }
+  },
+  "entity": {
+    "event": {
+      "danmaku": {
+        "name": "弹幕",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "danmaku": "弹幕"
+            }
+          }
+        }
+      }
+    }
   }
 }

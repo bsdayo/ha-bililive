@@ -45,5 +45,19 @@
       "reauth_successful": "Login updated. Reception will restart.",
       "reconfigure_successful": "Credentials updated. Reception will restart."
     }
+  },
+  "entity": {
+    "event": {
+      "danmaku": {
+        "name": "Danmaku",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "danmaku": "Danmaku"
+            }
+          }
+        }
+      }
+    }
   }
 }
