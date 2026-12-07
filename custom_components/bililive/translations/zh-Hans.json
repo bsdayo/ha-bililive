@@ -1,0 +1,49 @@
+{
+  "title": "BiliLive",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bilibili 直播间",
+        "description": "填写直播间号。SESSDATA 可选；匿名接收时昵称可能打码，UID 可能为 0。",
+        "data": {
+          "room_id": "直播间号",
+          "sessdata": "SESSDATA"
+        },
+        "data_description": {
+          "room_id": "直播间网址 live.bilibili.com 中的数字，支持短房间号。",
+          "sessdata": "浏览器登录 Bilibili 后的 SESSDATA Cookie，请粘贴未经 URL 解码的原始值。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "更新 Bilibili 登录凭据",
+        "description": "登录已失效，直播间 {room_id} 已暂停接收。填写新的 SESSDATA，或留空改为匿名接收。",
+        "data": {
+          "sessdata": "SESSDATA"
+        },
+        "data_description": {
+          "sessdata": "填写新的登录 Cookie；留空会移除已保存的 Cookie。"
+        }
+      },
+      "reconfigure": {
+        "title": "更新直播间凭据",
+        "description": "替换直播间 {room_id} 的 SESSDATA，或留空改为匿名接收。",
+        "data": {
+          "sessdata": "SESSDATA"
+        },
+        "data_description": {
+          "sessdata": "填写新的登录 Cookie；留空会移除已保存的 Cookie。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接 Bilibili，请稍后重试。",
+      "invalid_auth": "SESSDATA 无效或已过期。",
+      "invalid_room": "该直播间不存在。"
+    },
+    "abort": {
+      "already_configured": "该直播间已经添加。",
+      "reauth_successful": "登录凭据已更新，将重新开始接收。",
+      "reconfigure_successful": "凭据已更新，将重新开始接收。"
+    }
+  }
+}

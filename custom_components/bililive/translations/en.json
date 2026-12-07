@@ -1,0 +1,49 @@
+{
+  "title": "BiliLive",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bilibili live room",
+        "description": "Enter a room ID. SESSDATA is optional; anonymous messages may have masked usernames and a UID of 0.",
+        "data": {
+          "room_id": "Room ID",
+          "sessdata": "SESSDATA"
+        },
+        "data_description": {
+          "room_id": "The number in the live.bilibili.com room URL; short IDs are accepted.",
+          "sessdata": "The SESSDATA cookie from a logged-in Bilibili browser session. Paste its original value without URL decoding."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update Bilibili login",
+        "description": "Reception for room {room_id} is paused because the login expired. Enter a new SESSDATA, or leave it blank to receive anonymously.",
+        "data": {
+          "sessdata": "SESSDATA"
+        },
+        "data_description": {
+          "sessdata": "A replacement login cookie. Leaving this blank removes the stored cookie."
+        }
+      },
+      "reconfigure": {
+        "title": "Update room credentials",
+        "description": "Replace SESSDATA for room {room_id}, or leave it blank to switch to anonymous reception.",
+        "data": {
+          "sessdata": "SESSDATA"
+        },
+        "data_description": {
+          "sessdata": "A replacement login cookie. Leaving this blank removes the stored cookie."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Bilibili. Try again later.",
+      "invalid_auth": "SESSDATA is invalid or expired.",
+      "invalid_room": "This live room does not exist."
+    },
+    "abort": {
+      "already_configured": "This live room is already configured.",
+      "reauth_successful": "Login updated. Reception will restart.",
+      "reconfigure_successful": "Credentials updated. Reception will restart."
+    }
+  }
+}
