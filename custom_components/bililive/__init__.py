@@ -4,7 +4,6 @@ import asyncio
 from contextlib import suppress
 
 from aiohttp import ClientError, CookieJar
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady

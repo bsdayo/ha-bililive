@@ -5,15 +5,15 @@ See LICENSE in this directory.
 """
 
 import asyncio
-from collections.abc import Callable
-from http.cookies import SimpleCookie
 import hashlib
 import json
 import logging
 import struct
 import time
-from urllib.parse import urlencode
 import zlib
+from collections.abc import Callable
+from http.cookies import SimpleCookie
+from urllib.parse import urlencode
 
 import aiohttp
 import brotli
