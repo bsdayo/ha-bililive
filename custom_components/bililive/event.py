@@ -28,12 +28,12 @@ class BiliLiveEvent(EventEntity):
     _attr_has_entity_name = True
     _attr_should_poll = False
     _attr_translation_key = "danmaku"
-    _attr_event_types = ["danmaku"]
 
     _task: asyncio.Task[None]
 
     def __init__(self, entry: BiliLiveConfigEntry) -> None:
         self._entry = entry
+        self._attr_event_types = ["danmaku"]
         room_id = entry.runtime_data.room_id
         self._attr_unique_id = f"{room_id}_danmaku"
         self._attr_device_info = DeviceInfo(

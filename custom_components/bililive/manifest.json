@@ -3,10 +3,11 @@
   "name": "BiliLive",
   "codeowners": ["@bsdayo"],
   "config_flow": true,
+  "description": "Receive Bilibili live chat as Home Assistant events.",
   "documentation": "https://github.com/bsdayo/ha-bililive",
   "integration_type": "service",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/bsdayo/ha-bililive/issues",
   "requirements": ["Brotli==1.2.1"],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

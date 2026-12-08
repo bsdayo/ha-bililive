@@ -54,7 +54,7 @@ def _packet(operation: int, body: dict) -> bytes:
     return _HEADER.pack(16 + len(data), 16, 1, operation, 1) + data
 
 
-def _unpack(data: bytes) -> list[tuple[int, dict | None]]:
+def _unpack(data: bytes) -> list[tuple[int, dict]]:
     """Decode a binary frame, including compressed batches."""
     packets = []
     offset = 0
@@ -65,7 +65,7 @@ def _unpack(data: bytes) -> list[tuple[int, dict | None]]:
         body = data[offset + header_size : offset + size]
         offset += size
         if operation == 3:
-            packets.append((3, None))
+            packets.append((3, {}))
             # Heartbeat replies can have uncounted echoed bytes at the end.
             break
         if operation not in (5, 8):
@@ -217,10 +217,7 @@ class BiliLiveClient:
 
     async def _listen(self, host: dict, on_message: Callable[[dict], None]) -> None:
         url = f"wss://{host['host']}:{host['wss_port']}/sub"
-        async with self._session.ws_connect(
-            url, headers=_HEADERS,
-            timeout=aiohttp.ClientWSTimeout(ws_close=5),
-        ) as websocket:
+        async with self._session.ws_connect(url, headers=_HEADERS) as websocket:
             await websocket.send_bytes(_packet(7, {
                 "uid": self._uid, "roomid": self.room_id, "protover": 3,
                 "platform": "web", "type": 2, "buvid": self._buvid, "key": self._token,
